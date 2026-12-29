@@ -119,7 +119,7 @@ function drawPops(){
 }
 function drawWorld(){
  ctx.save();
- if(shake>0)ctx.translate(rand(-shake,shake)*.45,rand(-shake,shake)*.45);
+ if(shake>8)ctx.translate(rand(-shake,shake)*.14,rand(-shake,shake)*.14);
  for(let i=0;i<MAXE;i++){const e=EN[i];if(e.a&&(e.kind===4||e.kind===7||e.kind===8))drawGround(e);}
  for(let i=0;i<MAXIT;i++){const t=IT[i];if(t.a)drawItem(t);}
  for(let i=0;i<MAXE;i++){const e=EN[i];if(e.a&&e.kind!==4&&e.kind!==7&&e.kind!==8)drawEnemy(e);}
@@ -129,9 +129,7 @@ function drawWorld(){
  drawParticles();
  drawPops();
  ctx.restore();
- const bz=Math.max(flashA*.07,(shake-7)*.004);
- if(bz>0&&mode==='play')DPFx.blur(ctx,(ox+(bossRef?bossRef.x:P.x)*sc)*dpr,(oy+(bossRef?bossRef.y:P.y)*sc)*dpr,Math.min(.07,bz));
- if(flashA>0){ctx.fillStyle='rgba(255,255,255,'+(flashA*.7).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
+ if(flashA>0){ctx.fillStyle='rgba(255,255,255,'+(flashA*.18).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
  drawHud();
  drawOverlays();
 }
