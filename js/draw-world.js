@@ -22,11 +22,12 @@ function drawBg(){
    ctx.drawImage(s.s.c,s.x-w/2,s.y-h/2,w,h);
   }
  }
+ const fxOn=DPFx.ok;
  for(let i=0;i<CL.length&&i<clN;i++){
   const c=CL[i],w=c.s.w*c.k,h=c.s.h*c.k;
   if(c.x+w/2<x0||c.x-w/2>x1||c.y+h/2<y0||c.y-h/2>y1)continue;
   ctx.globalAlpha=.55*c.al*(bio.gr?.75:1);
-  ctx.drawImage(c.s.c,c.x-w/2,c.y-h/2,w,h);
+  ctx.drawImage(fxOn?DPFx.cloud(i&3,'#ffffff','#c9b49a'):c.s.c,c.x-w/2,c.y-h/2,w,h);
  }
  ctx.globalAlpha=1;
  if(bio.ov>0){ctx.fillStyle='rgba(10,10,40,'+bio.ov+')';ctx.fillRect(x0,y0,x1-x0,y1-y0);}
@@ -109,8 +110,16 @@ function drawPlaneAt(i,x,y,k,t,a){
  }
  ctx.globalAlpha=1;
 }
+const wingL=new DPFx.Ribbon(16),wingR=new DPFx.Ribbon(16);
+function drawWings(){
+ const a=clamp(Math.abs(P.tilt)*1.4+(P.cg?.4:0)-.1,0,1),x=34*(1-Math.abs(P.tilt)*.14);
+ for(let i=0;i<16;i++){wingL.y[i]+=5;wingR.y[i]+=5;}
+ wingL.push(P.x-x,P.y+8,a);wingR.push(P.x+x,P.y+8,a);
+ wingL.draw(ctx,5,'#ffffff',.7);wingR.draw(ctx,5,'#ffffff',.7);
+}
 function drawPlayer(){
- if(!P.alive)return;
+ if(!P.alive){wingL.clear();wingR.clear();return;}
+ if(mode==='play'&&DPFx.ok)drawWings();
  const pl=PL[P.pl];
  const blink=P.inv>0&&Math.floor(P.inv*14)%2===0&&bombT<=0;
  ctx.fillStyle='rgba(0,25,70,.18)';

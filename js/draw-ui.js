@@ -129,6 +129,8 @@ function drawWorld(){
  drawParticles();
  drawPops();
  ctx.restore();
+ const bz=Math.max(flashA*.07,(shake-7)*.004);
+ if(bz>0&&mode==='play')DPFx.blur(ctx,(ox+(bossRef?bossRef.x:P.x)*sc)*dpr,(oy+(bossRef?bossRef.y:P.y)*sc)*dpr,Math.min(.07,bz));
  if(flashA>0){ctx.fillStyle='rgba(255,255,255,'+(flashA*.7).toFixed(3)+')';ctx.fillRect(0,0,W,H);}
  drawHud();
  drawOverlays();

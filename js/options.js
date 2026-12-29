@@ -8,6 +8,7 @@ DPSettings.setup({
  onChange(){applyVol();applyFx();resize();if(!VS)save();},
  onOpen(){if(mode==='play'&&!VS)togglePause();},
  rows:[
+  DPFx.row,
   optSet('sound','배경음','bgm',{type:'range',min:0,max:10,step:1,format:v=>v*10+'%'}),
   optSet('sound','효과음','sfx',{type:'range',min:0,max:10,step:1,format:v=>v*10+'%',done:sHit}),
   {tab:'sound',type:'toggle',label:'소리 끄기',get:()=>muted,set:toggleMute},
