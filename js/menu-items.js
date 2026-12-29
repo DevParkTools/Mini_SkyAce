@@ -33,7 +33,8 @@ function optionItems(){
  row(y0+180,'진동',{val:s.vib?'켜짐':'꺼짐',adj:()=>{s.vib=s.vib?0:1;sMenu();vib(40);save();}});
  row(y0+240,'난이도',{val:DN[s.dif],adj:(d)=>{s.dif=(s.dif+d+3)%3;sMenu();save();}});
  row(y0+300,'그래픽 품질',{val:FXN[s.fx],adj:(d)=>{s.fx=(s.fx+d+4)%4;applyFx();sMenu();save();}});
- row(y0+360,'데이터 초기화',{val:resetArm>0?'한 번 더 누르면 초기화':'',act:()=>{
+ if(DPRotate.can)row(y0+360,'화면 회전',{val:DPRotate.on?'켜짐':'꺼짐',adj:()=>{sMenu();DPRotate.toggle();}});
+ row(y0+(DPRotate.can?420:360),'데이터 초기화',{val:resetArm>0?'한 번 더 누르면 초기화':'',act:()=>{
   if(resetArm>0){SV=defSV();save();resetArm=0;sBuy();applyVol();applyUp();applyFx();}
   else{resetArm=3;sDeny();}
  }});

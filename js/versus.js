@@ -33,3 +33,4 @@ const mp=DPMulti.setup({
  onEnd(){mode='pause';},
  onExit(){SV=JSON.parse(vsSave);VS=null;applyUp();toTitle();}
 });
+DPRotate.button({css:'left:10px;top:10px',when:()=>mode==='title'&&!mp.busy});
