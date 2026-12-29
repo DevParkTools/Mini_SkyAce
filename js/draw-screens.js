@@ -20,7 +20,7 @@ function drawTitle(){
  drawPlaneAt(SV.sel,0,0,1.7,t,1);
  ctx.restore();
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
- const lw=wide?Math.min(W*.58,470):Math.min(W-10,520),lh=lw*.52;
+ const lw=wide?Math.min(W*.5,430):Math.min(W-10,520),lh=lw*.52;
  ctx.drawImage(logoS.c,cx-lw/2,(wide?H*.24:H*.2)-lh/2+Math.sin(t*2)*4,lw,lh);
  drawItems(titleItems());
  txt('최고 점수  '+String(SV.hi).padStart(8,'0'),14,H-30,14,'#ffe27a','left','#5b2410',3);
@@ -78,12 +78,6 @@ function drawSelect(){
  txt('시작 스테이지  '+SV.stSel+' / '+SV.maxSt,icx,H-156,17,'#ffffff','center','#3f1a0c',3);
  drawItems(selectItems());
 }
-function drawOptions(){
- dimBg(.6);
- header('설정');
- drawItems(optionItems());
- if(H>=760)txt('데이터는 이 기기 브라우저에 자동 저장됩니다',W/2,H-130,13,'#fff3dc','center','#3f1a0c',3);
-}
 function drawShop(){
  dimBg(.6);
  header('세뱃돈 쓰기');
@@ -117,5 +111,5 @@ function drawEnding(){
   txt(L[i],W/2,H*Y[i],Z[i],C[i],'center','#5b2410',i===0?8:4);
  }
  ctx.globalAlpha=1;
- if(t>3&&Math.floor(t*2.5)%2===0)txt('TAP / ENTER',W/2,H*.9,22,'#ffffff','center','#3f1a0c',4);
+ if(t>3&&Math.floor(t*2.5)%2===0)txt('화면을 누르면 타이틀로',W/2,H*.9,22,'#ffffff','center','#3f1a0c',4);
 }

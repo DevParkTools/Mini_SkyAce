@@ -1,7 +1,7 @@
 'use strict';
 function inCircle(x,y,cx,cy,r){const dx=x-cx,dy=y-cy;return dx*dx+dy*dy<=r*r;}
 let ptrId=null,lpx=0,lpy=0,swX=0;
-function isMenu(){return mode==='shop'||mode==='title'||mode==='select'||mode==='options'||mode==='rank'||mode==='pause'||mode==='over';}
+function isMenu(){return mode==='shop'||mode==='title'||mode==='select'||mode==='rank'||mode==='pause'||mode==='over';}
 cv.addEventListener('pointerdown',(e)=>{
  e.preventDefault();
  initAudio();
@@ -71,7 +71,7 @@ function navKey(k){
   if(it&&it.adj)it.adj(1);else press(focus);
  }
  else if(k==='Escape'){
-  if(mode==='options'||mode==='rank'||mode==='shop'){sBack();go('title');}
+  if(mode==='rank'||mode==='shop'){sBack();go('title');}
   else if(mode==='pause')togglePause();
  }
 }

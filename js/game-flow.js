@@ -1,5 +1,5 @@
 'use strict';
-function go(m){mode=m;focus=0;if(m==='select')view=SV.sel;resetArm=0;}
+function go(m){mode=m;focus=0;if(m==='select')view=SV.sel;}
 function toTitle(){clearAll();bio=BIO[0];phase='wave';bombT=0;flashA=0;go('title');}
 function startGame(run){
  initAudio();
@@ -15,7 +15,7 @@ function startGame(run){
  P.alive=true;P.final=false;P.inv=3;P.fire=0;P.msl=0;P.tilt=0;P.rt=0;P.ch=0;P.cg=false;mc=0;chBtn=false;
  P.x=W/2;P.y=H+60;P.entering=true;
  clearAll();bombT=0;flashA=0;shake=0;
- bio=BIO[STB[(stage-1)%8]];phase='wave';buildStage();banT=2.8;focus=0;
+ bio=BIO[STB[(stage-1)%8]];phase='wave';buildStage();banT=2.8;focus=0;warmTiles();
 }
 function resumeRun(){if(SV.run){sOk();startGame(SV.run);}}
 function continueGame(){
@@ -57,9 +57,7 @@ function applyUp(){upAtk=1+.08*SV.up[0];upSpd=1+.04*SV.up[1];}
 function applyFx(){
  const f=SV.set.fx,lv=f===0?fxLv:[0,0,1,3][f];
  fxQ=[1,.7,.45,.3][lv];
- const cap=[2,1.7,1.4,1.1][lv];
  clN=[18,10,5,0][lv];
- if(cap!==dprCap){dprCap=cap;resize();}
 }
 function buyUp(i){
  const u=UPG[i],lv=SV.up[i];

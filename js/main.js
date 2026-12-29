@@ -4,10 +4,10 @@ if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3)fxLv=1;
 applyFx();
 resize();
 initBg();
+warmTiles();
 let last=0,facc=0,fcnt=0;
 function frame(ts){
  requestAnimationFrame(frame);
- if(ts-last<14.5)return;
  const raw=(ts-last)/1000||.016;
  const dt=Math.min(.033,raw);
  last=ts;

@@ -10,7 +10,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 if(document.fonts&&document.fonts.load){document.fonts.load('40px "Black Han Sans"').catch(()=>{});}
 
 const SKEY='dawnwings_save1';
-const defSV=()=>({hi:0,coins:0,un:[true,false,false,false],sel:0,rank:[],clr:0,maxSt:1,stSel:1,up:[0,0,0,0],set:{bgm:7,sfx:8,sens:5,vib:1,dif:1,fx:0},run:null});
+const defSV=()=>({hi:0,coins:0,un:[true,false,false,false],sel:0,rank:[],clr:0,maxSt:1,stSel:1,up:[0,0,0,0],set:{bgm:7,sfx:8,sens:5,vib:1,dif:1,fx:0,left:0,bsz:100,bop:90},run:null});
 let SV=defSV();
 function loadSave(){
  try{
@@ -26,7 +26,7 @@ function loadSave(){
    if(Array.isArray(j.un))for(let i=0;i<4;i++)SV.un[i]=!!j.un[i]||i===0;
    if(typeof j.sel==='number'&&j.sel>=0&&j.sel<4)SV.sel=j.sel;
    if(Array.isArray(j.rank))SV.rank=j.rank.filter((r)=>r&&typeof r.s==='number').slice(0,5);
-   if(j.set){for(const k of ['bgm','sfx','sens','vib','dif','fx']){if(typeof j.set[k]==='number')SV.set[k]=j.set[k];}}
+   if(j.set){for(const k of ['bgm','sfx','sens','vib','dif','fx','left','bsz','bop']){if(typeof j.set[k]==='number')SV.set[k]=j.set[k];}}
    if(j.run&&typeof j.run.stage==='number')SV.run=j.run;
   }
  }catch(e){}

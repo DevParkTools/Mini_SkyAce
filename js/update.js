@@ -3,9 +3,8 @@ function update(dt){
  if(slowT>0){slowT-=dt;dt*=.4;}
  updBg(dt);
  syncAudio();
- if(mode==='title'||mode==='select'||mode==='options'||mode==='rank'||mode==='shop'){
+ if(mode==='title'||mode==='select'||mode==='rank'||mode==='shop'){
   titleT+=dt;
-  if(resetArm>0)resetArm-=dt;
   return;
  }
  if(mode==='cont'){

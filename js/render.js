@@ -13,8 +13,8 @@ function drawUI(){
  ctx.setTransform(dpr,0,0,dpr,0,0);
  ctx.globalAlpha=1;
  if(mode==='play'||mode==='pause'){
-  const on=P.bombs>0&&P.alive&&mode==='play';
-  ctx.globalAlpha=on?.92:.45;
+  const on=P.bombs>0&&P.alive&&mode==='play',bo=SV.set.bop/100;
+  ctx.globalAlpha=on?bo:bo*.5;
   ctx.fillStyle=bombT>0?'rgba(255,170,60,.85)':'rgba(16,36,80,.62)';
   ctx.beginPath();ctx.arc(UI.bx,UI.by,UI.br,0,TAU);ctx.fill();
   ctx.strokeStyle='#ffffff';ctx.lineWidth=2.5;ctx.stroke();
@@ -24,12 +24,12 @@ function drawUI(){
   ctx.fillStyle='#ff7a2a';ctx.beginPath();ctx.arc(UI.bx+18,UI.by-19,3.2,0,TAU);ctx.fill();
   ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(UI.bx-7,UI.by-7,3.5,0,TAU);ctx.fill();
   txt('x'+P.bombs,UI.bx,UI.by+24,16,'#ffffff','center','#3f1a0c',3);
-  ctx.globalAlpha=.92;
+  ctx.globalAlpha=bo;
   ctx.fillStyle=chBtn?'rgba(255,120,60,.85)':'rgba(16,36,80,.62)';
   ctx.beginPath();ctx.arc(UI.cx,UI.cy,UI.cr,0,TAU);ctx.fill();
   ctx.strokeStyle='#ffffff';ctx.lineWidth=2.5;ctx.stroke();
   if(P.ch>0){ctx.strokeStyle=P.ch>=1?'#ffe27a':'#7fe0ff';ctx.lineWidth=5;ctx.beginPath();ctx.arc(UI.cx,UI.cy,UI.cr-5,-PI/2,-PI/2+TAU*P.ch);ctx.stroke();}
-  txt('CHG',UI.cx,UI.cy+1,15,'#ffffff','center','#3f1a0c',3);
+  txt('차지',UI.cx,UI.cy+1,15,'#ffffff','center','#3f1a0c',3);
   ctx.globalAlpha=.8;
   ctx.fillStyle='rgba(16,36,80,.62)';ctx.beginPath();ctx.arc(UI.px,UI.py,UI.pr,0,TAU);ctx.fill();
   ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.stroke();
@@ -58,7 +58,6 @@ function render(){
  ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
  if(mode==='title')drawTitle();
  else if(mode==='select')drawSelect();
- else if(mode==='options')drawOptions();
  else if(mode==='rank')drawRank();
  else if(mode==='shop')drawShop();
  else if(mode==='ending')drawEnding();

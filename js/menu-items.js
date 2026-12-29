@@ -9,7 +9,7 @@ function titleItems(){
  if(SV.run)add('이어하기','잔소리 '+SV.run.stage,()=>resumeRun());
  add('세뱃돈 쓰기','세뱃돈 '+SV.coins,()=>{sOk();go('shop');});
  add('최고 기록','',()=>{sOk();go('rank');});
- add('설정','',()=>{sOk();go('options');});
+ add('설정','',()=>{sOk();DPSettings.open();});
  return a;
 }
 function selectItems(){
@@ -22,24 +22,6 @@ function selectItems(){
   {x:icx-130,y:H-176,w:44,h:40,label:'-',fs:24,dis:lock,act:()=>stageMove(-1)},
   {x:icx+86,y:H-176,w:44,h:40,label:'+',fs:24,dis:lock,act:()=>stageMove(1)}
  ];
-}
-function optionItems(){
- const s=SV.set,a=[];
- const row=(y,label,extra)=>{const o={x:(W-400)/2,y:y,w:400,h:52,label:label,row:true};for(const k in extra)o[k]=extra[k];a.push(o);};
- const y0=H*.15;
- row(y0,'BGM 볼륨',{bar:s.bgm,adj:(d)=>{s.bgm=clamp(s.bgm+d,0,10);applyVol();sMenu();save();}});
- row(y0+60,'효과음 볼륨',{bar:s.sfx,adj:(d)=>{s.sfx=clamp(s.sfx+d,0,10);applyVol();sMenu();sHit();save();}});
- row(y0+120,'조작 감도',{bar:s.sens,adj:(d)=>{s.sens=clamp(s.sens+d,1,10);sMenu();save();}});
- row(y0+180,'진동',{val:s.vib?'켜짐':'꺼짐',adj:()=>{s.vib=s.vib?0:1;sMenu();vib(40);save();}});
- row(y0+240,'난이도',{val:DN[s.dif],adj:(d)=>{s.dif=(s.dif+d+3)%3;sMenu();save();}});
- row(y0+300,'그래픽 품질',{val:FXN[s.fx],adj:(d)=>{s.fx=(s.fx+d+4)%4;applyFx();sMenu();save();}});
- if(DPRotate.can)row(y0+360,'화면 회전',{val:DPRotate.on?'켜짐':'꺼짐',adj:()=>{sMenu();DPRotate.toggle();}});
- row(y0+(DPRotate.can?420:360),'데이터 초기화',{val:resetArm>0?'한 번 더 누르면 초기화':'',act:()=>{
-  if(resetArm>0){SV=defSV();save();resetArm=0;sBuy();applyVol();applyUp();applyFx();}
-  else{resetArm=3;sDeny();}
- }});
- a.push({x:W/2-100,y:H-110,w:200,h:50,label:'뒤로',act:()=>{sBack();go('title');}});
- return a;
 }
 function shopItems(){
  const a=[];
@@ -55,7 +37,8 @@ function pauseItems(){
  if(VS)return EMPTY;
  return [
   {x:W/2-110,y:H*.4+20,w:220,h:54,label:'계속하기',act:()=>{sOk();togglePause();}},
-  {x:W/2-110,y:H*.4+86,w:220,h:54,label:'타이틀로',act:()=>{sBack();save();toTitle();}}
+  {x:W/2-110,y:H*.4+84,w:220,h:54,label:'설정',act:()=>{sOk();DPSettings.open();}},
+  {x:W/2-110,y:H*.4+148,w:220,h:54,label:'타이틀로',act:()=>{sBack();save();toTitle();}}
  ];
 }
 function overItems(){
@@ -69,7 +52,6 @@ function items(){
  switch(mode){
   case 'title':return titleItems();
   case 'select':return selectItems();
-  case 'options':return optionItems();
   case 'rank':return backItems();
   case 'shop':return shopItems();
   case 'pause':return pauseItems();

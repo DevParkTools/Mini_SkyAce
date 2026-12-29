@@ -38,8 +38,8 @@ function drawHud(){
  const t=10+insT;
  txt('점수',14,t+6,12,'#ffe0b0','left');
  txt(String(score).padStart(8,'0'),14,t+26,26,'#ffffff','left','#5b2410',4);
- txt('HI',W-14,t+6,12,'#ffe0b0','right');
- txt(String(SV.hi).padStart(8,'0'),W-14,t+26,20,'#ffe27a','right','#5b2410',3);
+ const ry=(UI.py+UI.pr-oy)/sc+14;
+ txt('HI '+String(SV.hi).padStart(8,'0'),W-14,ry,15,'#ffe27a','right','#5b2410',3);
  txt('잔소리 '+stage,W/2,t+8,14,'#ffffff','center','#5b2410',3);
  const ps=PL[P.pl].s;
  for(let i=0;i<P.lives;i++)ctx.drawImage(ps.c,12+i*28,H-44-insB,26,26);
@@ -48,15 +48,15 @@ function drawHud(){
   ctx.fillStyle=i<P.power?'#ffb33c':'rgba(10,30,70,.55)';
   ctx.fillRect(62+i*11,H-63-insB,9,10);
  }
- txt('세뱃돈 '+SV.coins,W-14,t+70,13,'#ffe27a','right','#5b2410',3);
+ txt('세뱃돈 '+SV.coins,W-14,ry+22,13,'#ffe27a','right','#5b2410',3);
  if(mc>1)txt('봉투 x'+mc,14,t+70,14,'#ffe27a','left','#5b2410',3);
  if(bossRef&&bossRef.a&&phase==='boss'){
-  const w=300,x=(W-w)/2,y=t+44;
+  const w=W<600?250:300,x=W<600?80:(W-w)/2,y=t+44;
   ctx.fillStyle='rgba(0,0,0,.5)';rr(ctx,x-2,y-2,w+4,14,7);ctx.fill();
   let hpv=bossRef.hp;
   for(let i=0;i<bossRef.parts.length;i++){const q=bossRef.parts[i];if(q.alive)hpv+=q.hp;}
   const f=clamp(hpv/bossRef.tot,0,1);
-  txt(bossRef.bd.nm,W/2,y+24,13,'#ffffff','center','#5b2410',3);
+  txt(bossRef.bd.nm,x+w/2,y+24,13,'#ffffff','center','#5b2410',3);
   if(f>.03){ctx.fillStyle=f>.33?'#ff5a3c':'#ffd23c';rr(ctx,x,y,w*f,10,5);ctx.fill();}
  }
 }
@@ -81,14 +81,14 @@ function drawOverlays(){
  }
  if(phase==='clear'&&mode==='play'){
   txt('한 고비 넘김',W/2,H*.3,58,'#ffe27a','center','#a32418',8);
-  txt('BONUS  +'+clearBonus,W/2,H*.3+56,26,'#ffffff','center','#a32418',5);
-  txt('COIN  +'+(50*stage),W/2,H*.3+90,22,'#ffe27a','center','#a32418',4);
+  txt('보너스  +'+clearBonus,W/2,H*.3+56,26,'#ffffff','center','#a32418',5);
+  txt('세뱃돈  +'+(50*stage),W/2,H*.3+90,22,'#ffe27a','center','#a32418',4);
  }
  if(mode==='pause'){
   ctx.fillStyle='rgba(0,10,30,.62)';ctx.fillRect(0,0,W,H);
   txt('일시정지',W/2,H*.4-30,56,'#ffffff','center','#a32418',7);
   drawItems(pauseItems());
-  txt('CHG 버튼(PC: Z)을 꾹 눌렀다 떼면 차지샷',W/2,H*.4+170,14,'#fff3dc','center','#3f1a0c',3);
+  txt('차지 버튼(PC: Z)을 꾹 눌렀다 떼면 차지샷',W/2,H*.4+226,14,'#fff3dc','center','#3f1a0c',3);
  }
  if(mode==='cont'){
   ctx.fillStyle='rgba(0,8,26,.6)';ctx.fillRect(0,0,W,H);

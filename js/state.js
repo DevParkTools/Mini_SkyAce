@@ -2,7 +2,7 @@
 const NM=['현관문이 열렸다','화투판 옆자리','꽉 막힌 귀성길','전 부치는 부엌','새벽 두 시 술상','설거지 당번','엄친아 등장','세배 돈 정산'];
 const STB=[0,1,2,3,4,0,2,4];
 const DIAL=['큰고모가 벌써 와 계신다.','할아버지가 옛날얘기를 꺼내셨다.','작은아빠 소주 세 병째다.','외할머니가 밥을 또 푸신다.','쌍둥이가 내 방에 들어갔다.','설거지가 산처럼 쌓였다.','엄마 친구 아들이 왔다고?','전원이 나만 쳐다본다.'];
-const DN=['쉬움','보통','어려움'],FXN=['자동','높음','중간','낮음'];
+const DN=['쉬움','보통','어려움'];
 const UPG=[{n:'말대꾸',d:'모든 반박의 위력 +8% / Lv',max:5,base:300},{n:'눈치 속도',d:'이동 속도 +4% / Lv',max:5,base:200},{n:'시작 핑계',d:'시작할 때 핑계 +1 / Lv',max:3,base:500},{n:'시작 멘탈',d:'시작할 때 멘탈 +1 / Lv',max:2,base:800}];
 
 const MAXE=64,MAXPB=320,MAXEB=700,MAXPT=260,MAXIT=24;
@@ -15,10 +15,10 @@ const IT=pool(MAXIT,()=>({a:false,k:'P',x:0,y:0,vx:0,vy:0,t:0}));
 const POP=pool(12,()=>({a:false,x:0,y:0,s:'',t:0}));
 const EMPTY=[];
 
-let mode='title',phase='wave',stage=1,score=0,nextLife=30000,credits=3,bio=BIO[0],view=0,focus=0,lastRank=-1,resetArm=0;
+let mode='title',phase='wave',stage=1,score=0,nextLife=30000,credits=3,bio=BIO[0],view=0,focus=0,lastRank=-1;
 let titleT=0,overT=0,contT=0,lastCT=0,stT=0,warnT=0,clearT=0,banT=0,shake=0,flashA=0,bombT=0,bombTick=0,clearBonus=0,carpetY=0;
 let EV=[],evI=0,bossRef=null,bgY=0;
-let mc=0,endT=0,allClr=false,chBtn=false,chPtr=null,upAtk=1,upSpd=1,dprCap=2,fxQ=1,fxLv=0,slowT=0,clN=30,smQ='low';
+let mc=0,endT=0,allClr=false,chBtn=false,chPtr=null,upAtk=1,upSpd=1,fxQ=1,fxLv=0,slowT=0,clN=30,smQ='low';
 const bgSpd=90;
 const P={x:W/2,y:700,px:W/2,pl:0,alive:true,final:false,entering:false,inv:0,fire:0,msl:0,rt:0,power:2,lives:3,bombs:3,tilt:0,hr:4.5,ch:0,cg:false,cs:0};
 const DM=[1,1.3,1.65],DB=[.98,1.14,1.3],DH=[.95,1.15,1.45];

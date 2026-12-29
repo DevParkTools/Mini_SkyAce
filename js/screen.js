@@ -6,7 +6,7 @@ const UI={bx:0,by:0,br:38,cx:0,cy:0,cr:32,px:0,py:0,pr:18,mx:0,my:0,mr:18};
 function resize(){
  const cs=getComputedStyle(probe);
  safeT=parseFloat(cs.paddingTop)||0;safeB=parseFloat(cs.paddingBottom)||0;safeR=parseFloat(cs.paddingRight)||0;
- dpr=Math.min(window.devicePixelRatio||1,dprCap);
+ dpr=DPQuality.ratio;
  cw=window.innerWidth;ch=window.innerHeight;
  cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);
  smQ=cv.width*cv.height>1100000?'low':cv.width*cv.height>600000?'medium':'high';
@@ -17,7 +17,9 @@ function resize(){
  ox=(cw-W*sc)/2;oy=(ch-H*sc)/2;
  insT=Math.max(0,safeT-oy)/sc;
  insB=Math.max(0,safeB-oy)/sc;
- UI.bx=cw-58-safeR;UI.by=ch-72-safeB;UI.cx=UI.bx;UI.cy=UI.by-88;
+ const bk=SV.set.bsz/100;
+ UI.br=38*bk;UI.cr=34*bk;
+ UI.bx=SV.set.left?20+UI.br:cw-20-UI.br-safeR;UI.by=ch-34-UI.br-safeB;UI.cx=UI.bx;UI.cy=UI.by-UI.br-UI.cr-16;
  UI.px=cw-30-safeR;UI.py=34+safeT;
  UI.mx=cw-74-safeR;UI.my=UI.py;
  if(W!==oldW){

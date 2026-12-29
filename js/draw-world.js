@@ -196,11 +196,12 @@ function drawParticles(){
   }
  }
  ctx.globalAlpha=1;
+ const cell=exploS.c.width/8;
  for(let i=0;i<MAXPT;i++){
   const p=PT[i];
   if(!p.a||p.tp!==6)continue;
   const f=Math.min(15,(1-p.l/p.m)*16|0);
-  ctx.drawImage(exploS.c,(f%8)*160,(f>>3)*160,160,160,p.x-p.sz/2,p.y-p.sz/2,p.sz,p.sz);
+  ctx.drawImage(exploS.c,(f%8)*cell,(f>>3)*cell,cell,cell,p.x-p.sz/2,p.y-p.sz/2,p.sz,p.sz);
  }
  ctx.globalCompositeOperation='lighter';
  for(let i=0;i<MAXPT;i++){
